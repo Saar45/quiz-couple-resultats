@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Ambitieux Connectés</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC82;
+    --dark: #0C0C14;
+    --dark-mid: #13131F;
+    --text: #E8E4DA;
+    --muted: #7A7568;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* Header */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .badge::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  /* Visual card */
+  .profile-visual {
+    width: 100%;
+    height: 220px;
+    background: var(--dark-mid);
+    border-radius: 2px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .profile-visual svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Title */
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 10vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  /* Divider */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  /* Body text */
+  .body-text {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #B8B4AA;
+    font-weight: 300;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+
+  .body-text + .body-text {
+    animation-delay: 0.7s;
+  }
+
+  .body-text + .body-text + .body-text {
+    animation-delay: 0.8s;
+  }
+
+  /* CTA section */
+  .cta-section {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201, 168, 76, 0.15);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1s;
+  }
+
+  .cta-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .cta-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  .cta-btn:hover {
+    color: var(--dark);
+  }
+
+  .cta-btn:hover::before {
+    transform: translateX(0);
+  }
+
+  .cta-btn svg {
+    transition: transform 0.3s ease;
+  }
+
+  .cta-btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Bottom watermark */
+  .watermark {
+    margin-top: 64px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #2A2A30;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.2s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">Profil A · Vos résultats</div>
+
+  <!-- Visual -->
+  <div class="profile-visual">
+    <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+      <rect width="680" height="220" fill="#13131F"/>
+      <!-- Geometric — two overlapping rings representing career + couple -->
+      <circle cx="290" cy="110" r="80" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="390" cy="110" r="80" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+      <!-- Intersection highlight -->
+      <path d="M340,42 A80,80 0 0,1 340,178 A80,80 0 0,1 340,42" fill="#C9A84C" opacity="0.04"/>
+      <!-- Center dot -->
+      <circle cx="340" cy="110" r="4" fill="#C9A84C" opacity="0.7"/>
+      <!-- Lines from center -->
+      <line x1="340" y1="110" x2="220" y2="50" stroke="#C9A84C" stroke-width="0.4" opacity="0.2"/>
+      <line x1="340" y1="110" x2="460" y2="50" stroke="#C9A84C" stroke-width="0.4" opacity="0.2"/>
+      <!-- Left label -->
+      <text x="195" y="185" font-family="Georgia" font-size="9" fill="#C9A84C" opacity="0.5" letter-spacing="2" text-anchor="middle">CARRIÈRE</text>
+      <!-- Right label -->
+      <text x="485" y="185" font-family="Georgia" font-size="9" fill="#C9A84C" opacity="0.5" letter-spacing="2" text-anchor="middle">FOYER</text>
+      <!-- Center label -->
+      <text x="340" y="200" font-family="Georgia" font-size="9" fill="#C9A84C" opacity="0.7" letter-spacing="2" text-anchor="middle">VOUS</text>
+    </svg>
+  </div>
+
+  <p class="subtitle">Profil A — Ambition &amp; Couple</p>
+  <h1>Les Ambitieux<br><em>Connectés</em></h1>
+  <div class="divider"></div>
+
+  <p class="body-text">Vous construisez un couple entre deux mondes — la carrière d'un côté, le foyer de l'autre. Vous ne voulez pas choisir, et vous avez raison de ne pas choisir.</p>
+
+  <p class="body-text">Le défi que vous vivez n'est pas un défaut de caractère. C'est la tension réelle de votre génération : comment être à la fois excellent professionnellement et présent dans son couple, sans que l'un détruise l'autre ?</p>
+
+  <p class="body-text">L'islam a une réponse à ça — pas celle des discours généraux sur "la femme au foyer" ou "l'homme pourvoyeur", mais une vision du couple comme unité stratégique où chacun grandit sans écraser l'autre.</p>
+
+  <div class="cta-section">
+    <p class="cta-label">La prochaine étape</p>
+    <p class="cta-text">La formation vous donne les outils concrets pour aligner vos ambitions sans fragiliser votre lien.</p>
+    <a href="#" class="cta-btn">
+      Accéder à la formation
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <p class="watermark">CouplesBienHeureux</p>
+</div>
+</body>
+</html>

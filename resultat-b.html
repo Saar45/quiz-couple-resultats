@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Romantiques en Quête</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #C4715A;
+    --rose-light: #E8A898;
+    --cream: #F5EDE5;
+    --warm-dark: #1A0F0C;
+    --warm-mid: #241510;
+    --text: #3A2218;
+    --muted: #9A7B6E;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Warm texture */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(196,113,90,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(196,113,90,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .badge::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--rose);
+  }
+
+  .profile-visual {
+    width: 100%;
+    height: 220px;
+    background: var(--warm-dark);
+    border-radius: 2px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .profile-visual svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 9vw, 60px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    color: var(--warm-dark);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--rose);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .body-text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #5A3A2A;
+    font-weight: 300;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+
+  .body-text + .body-text { animation-delay: 0.7s; }
+  .body-text + .body-text + .body-text { animation-delay: 0.8s; }
+
+  .cta-section {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(196, 113, 90, 0.2);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1s;
+  }
+
+  .cta-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .cta-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--warm-dark);
+    margin-bottom: 32px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--warm-dark);
+    border: none;
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 36px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .cta-btn:hover {
+    background: var(--rose);
+  }
+
+  .cta-btn svg { transition: transform 0.3s ease; }
+  .cta-btn:hover svg { transform: translateX(4px); }
+
+  .watermark {
+    margin-top: 64px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #D4C5BC;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.2s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">Profil B · Vos résultats</div>
+
+  <div class="profile-visual">
+    <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+      <rect width="680" height="220" fill="#1A0F0C"/>
+      <!-- Moon crescent -->
+      <circle cx="340" cy="100" r="70" fill="none" stroke="#C4715A" stroke-width="0.8" opacity="0.5"/>
+      <circle cx="365" cy="88" r="60" fill="#1A0F0C" opacity="0.95"/>
+      <!-- Stars -->
+      <circle cx="180" cy="60" r="1.5" fill="#E8A898" opacity="0.6"/>
+      <circle cx="220" cy="140" r="1" fill="#E8A898" opacity="0.4"/>
+      <circle cx="490" cy="45" r="2" fill="#E8A898" opacity="0.7"/>
+      <circle cx="510" cy="150" r="1.5" fill="#E8A898" opacity="0.5"/>
+      <circle cx="140" cy="110" r="1" fill="#E8A898" opacity="0.3"/>
+      <circle cx="560" cy="80" r="1" fill="#E8A898" opacity="0.4"/>
+      <!-- Warm glow behind moon -->
+      <ellipse cx="325" cy="105" rx="80" ry="60" fill="#C4715A" opacity="0.06"/>
+      <!-- Subtle text -->
+      <text x="340" y="195" font-family="Georgia" font-size="9" fill="#C4715A" opacity="0.4" letter-spacing="4" text-anchor="middle">ROMANTISME · FOI · DURÉE</text>
+    </svg>
+  </div>
+
+  <p class="subtitle">Profil B — Amour &amp; Profondeur</p>
+  <h1>Les Romantiques<br><em>en Quête</em></h1>
+  <div class="divider"></div>
+
+  <p class="body-text">Vous voulez un amour profond, vivant, qui dure. Un couple où on se choisit encore après des années — pas juste deux personnes qui cohabitent poliment.</p>
+
+  <p class="body-text">Ce désir n'est pas naïf. Il est légitime. Et il est islamique.</p>
+
+  <p class="body-text">Personne ne vous a donné un modèle réaliste — ni les séries qui montrent une passion irréelle, ni les discours religieux qui réduisent le couple à des droits et des devoirs. Il y a un espace entre les deux, et c'est là que se construit un vrai couple épanouissant.</p>
+
+  <div class="cta-section">
+    <p class="cta-label">La prochaine étape</p>
+    <p class="cta-text">La formation vous montre comment construire cette intimité — avec des bases solides et une vision islamique du couple qui honore vos attentes.</p>
+    <a href="#" class="cta-btn">
+      Accéder à la formation
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <p class="watermark">CouplesBienHeureux</p>
+</div>
+</body>
+</html>
